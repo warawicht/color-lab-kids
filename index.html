@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ห้องทดลองผสมสี สำหรับเด็ก</title>
+  <style>
+    :root {
+      --bg: #fff9f0;
+      --surface: #ffffff;
+      --surface-soft: #f8f5ef;
+      --border: #e8dfd1;
+      --ink: #2b2623;
+      --muted: #6e655f;
+      --brand: #ff6b4a;
+      --brand-hover: #f05635;
+      --brand-ink: #ffffff;
+      --accent: #3b82f6;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --radius: 20px;
+      --shadow: 0 8px 24px rgba(43, 38, 35, 0.08);
+      --font: "Prompt", "Noto Sans Thai", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: radial-gradient(circle at top left, #fff3dc 0%, var(--bg) 55%, #eef7ff 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff595e, #ffca3a, #1982c4);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .icon-btn {
+      font: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:focus-visible,
+    .btn:focus-visible,
+    .color-btn:focus-visible,
+    .choice-btn:focus-visible,
+    .diff-btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Difficulty Bar */
+    .difficulty-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .diff-btn {
+      font: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .diff-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .diff-btn.active {
+      background: #fff1eb;
+      border-color: var(--brand);
+      box-shadow: 0 3px 0 #fca5a5;
+    }
+
+    .diff-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .diff-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 20px;
+    }
+
+    .level-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .status-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .streak-badge {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Target Section */
+    .target-box {
+      background: var(--surface-soft);
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .question-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .question-text {
+      margin: 0;
+      font-size: clamp(18px, 3.5vw, 22px);
+      font-weight: 800;
+    }
+
+    .speak-btn {
+      font: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speak-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .target-display {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      padding: 10px 20px 10px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .swatch-lg {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid rgba(0, 0, 0, 0.12);
+      box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.12), inset 0 6px 10px rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .target-meta {
+      text-align: left;
+    }
+
+    .target-name {
+      display: block;
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .target-realworld {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Mixing Equation Area */
+    .mix-equation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 2vw, 14px);
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .slot {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      border: 3px dashed #cfc5b4;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+      position: relative;
+      padding: 6px;
+      font-family: inherit;
+    }
+
+    .slot.filled {
+      border-style: solid;
+      border-color: rgba(0, 0, 0, 0.18);
+      box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.12), inset 0 6px 12px rgba(255, 255, 255, 0.35);
+      transform: scale(1.03);
+    }
+
+    .slot.locked {
+      cursor: default;
+      border-style: solid;
+      border-color: rgba(0, 0, 0, 0.28);
+    }
+
+    .slot-lock-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .slot-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .slot.filled .slot-label {
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+      font-size: 14px;
+    }
+
+    .slot.filled.light-ink .slot-label {
+      color: var(--ink);
+      text-shadow: none;
+    }
+
+    .operator {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .result-slot {
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      border: 3px dashed #cfc5b4;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      transition: background-color 0.35s ease, transform 0.25s ease;
+    }
+
+    .result-slot.has-result {
+      border-style: solid;
+      border-color: rgba(0, 0, 0, 0.18);
+      box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.14), inset 0 8px 14px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.1);
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .result-slot .slot-label {
+      font-size: 13px;
+    }
+
+    .result-slot.has-result .slot-label {
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+      font-size: 14px;
+    }
+
+    .result-slot.has-result.light-ink .slot-label {
+      color: var(--ink);
+      text-shadow: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Feedback Banner */
+    .feedback {
+      min-height: 58px;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin: 12px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .feedback.success {
+      background: var(--success-bg);
+      color: #14532d;
+      border-color: #86efac;
+    }
+
+    .feedback.try-again {
+      background: var(--warn-bg);
+      color: #78350f;
+      border-color: #fcd34d;
+    }
+
+    /* Palettes & Choices */
+    .palette-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .color-btn,
+    .choice-btn {
+      font: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+      box-shadow: 0 3px 0 var(--border);
+    }
+
+    .choice-btn {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 12px 16px;
+      gap: 12px;
+    }
+
+    .color-btn:hover:not(:disabled),
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 5px 0 #bfdbfe;
+    }
+
+    .color-btn:active:not(:disabled),
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .color-btn:disabled,
+    .choice-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .paint-drop {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.15);
+      box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.14), inset 0 5px 8px rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .color-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .choice-meta {
+      text-align: left;
+    }
+
+    .choice-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      box-shadow: 0 4px 0 #c94124;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 3px 0 var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Summary / Win Screen */
+    .win-screen {
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    .win-emoji {
+      font-size: 64px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .win-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .win-desc {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    /* Recipe Book Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 22, 20, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-soft);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+    }
+
+    .section-heading {
+      margin: 14px 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .recipe-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .recipe-card.locked {
+      background: var(--surface-soft);
+      border-style: dashed;
+      opacity: 0.7;
+    }
+
+    .recipe-swatch {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .recipe-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .recipe-name {
+      font-weight: 800;
+      font-size: 14px;
+      display: block;
+    }
+
+    .recipe-formula {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 560px) {
+      .difficulty-bar {
+        grid-template-columns: 1fr;
+      }
+      .slot {
+        width: 74px;
+        height: 74px;
+      }
+      .result-slot {
+        width: 86px;
+        height: 86px;
+      }
+      .palette {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <div class="logo-badge" aria-hidden="true">🎨</div>
+        <div>
+          <h1>ห้องทดลองผสมสี</h1>
+          <p class="subtitle">เลือกระดับความยากแล้วมาฝึกผสมสีกันเลย!</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="pill" aria-live="polite">
+          <span>⭐</span>
+          <span>คะแนน: <span id="score">0</span></span>
+        </div>
+        <button id="book-btn" class="icon-btn" type="button">
+          📖 สมุดสูตรสี (<span id="book-count">0</span>/17)
+        </button>
+        <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="true">
+          🔊 เสียง: เปิด
+        </button>
+      </div>
+    </header>
+
+    <div class="difficulty-bar" role="group" aria-label="เลือกระดับความยาก">
+      <button class="diff-btn" data-diff="easy" type="button">
+        <span class="diff-title">🌱 ง่าย</span>
+        <span class="diff-sub">แม่สี 3 สี (2 หยด)</span>
+      </button>
+      <button class="diff-btn active" data-diff="medium" type="button">
+        <span class="diff-title">⭐ ปานกลาง</span>
+        <span class="diff-sub">ผสม 2 สี + ขาว/ดำ</span>
+      </button>
+      <button class="diff-btn" data-diff="hard" type="button">
+        <span class="diff-title">🔥 ยาก</span>
+        <span class="diff-sub">ผสม 3 หยดเปลี่ยนเฉดสี</span>
+      </button>
+    </div>
+
+    <main class="card">
+      <div id="game-view">
+        <div class="level-bar">
+          <span id="level-indicator">ข้อที่ 1 / 7</span>
+          <div class="status-badges">
+            <span id="streak-badge" class="streak-badge">🔥 ต่อเนื่อง: 0</span>
+            <span id="mode-badge" class="mode-badge">โหมด: ทายส่วนผสม</span>
+          </div>
+        </div>
+
+        <section class="target-box" aria-label="โจทย์">
+          <div class="question-row">
+            <p id="question-text" class="question-text">สีนี้เกิดจากสีอะไรผสมกันนะ?</p>
+            <button id="speak-question-btn" class="speak-btn" type="button" title="ฟังเสียงโจทย์">
+              🗣️ ฟังโจทย์
+            </button>
+          </div>
+          <div id="target-display" class="target-display">
+            <div id="target-swatch" class="swatch-lg"></div>
+            <div class="target-meta">
+              <span id="target-name" class="target-name">สีส้ม</span>
+              <span id="target-realworld" class="target-realworld">เหมือน 🥕 แครอท</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="mix-equation" aria-label="สมการผสมสี">
+          <button id="slot-0" class="slot" type="button" title="แตะเพื่อลบสีที่ 1">
+            <span class="slot-label">สีที่ 1</span>
+          </button>
+          <span class="operator" aria-hidden="true">+</span>
+          <button id="slot-1" class="slot" type="button" title="แตะเพื่อลบสีที่ 2">
+            <span class="slot-label">สีที่ 2</span>
+          </button>
+          <span id="op-2" class="operator hidden" aria-hidden="true">+</span>
+          <button id="slot-2" class="slot hidden" type="button" title="แตะเพื่อลบสีที่ 3">
+            <span class="slot-label">สีที่ 3</span>
+          </button>
+          <span class="operator" aria-hidden="true">=</span>
+          <div id="result-slot" class="result-slot">
+            <span class="slot-label">ผลลัพธ์</span>
+          </div>
+        </section>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite">
+          ลองแตะเลือกสีด้านล่าง 2 สีเลย!
+        </div>
+
+        <p id="palette-title" class="palette-title">จานสี (แตะเพื่อเลือกสี)</p>
+        <div id="palette" class="palette"></div>
+        <div id="choices-grid" class="choices-grid hidden"></div>
+
+        <div class="controls">
+          <button id="clear-btn" class="btn btn-secondary" type="button">🔄 ล้างสีที่เลือก</button>
+          <button id="hint-btn" class="btn btn-secondary" type="button">💡 ขอคำใบ้</button>
+          <button id="next-btn" class="btn btn-primary hidden" type="button">ข้อต่อไป ➡️</button>
+        </div>
+      </div>
+
+      <div id="win-view" class="win-screen hidden">
+        <div class="win-emoji" aria-hidden="true">🏆🎨✨</div>
+        <h2 class="win-title">เก่งมากๆ เลย!</h2>
+        <p class="win-desc">
+          หนูผ่านการทดลองระดับ <strong id="win-diff-label">ปานกลาง</strong> ครบแล้ว
+          ได้คะแนน <strong id="final-score">0</strong> / <span id="total-levels">7</span> ดาว
+        </p>
+        <div class="controls">
+          <button id="open-book-win-btn" class="btn btn-secondary" type="button">📖 ดูสมุดสูตรสีที่สะสม</button>
+          <button id="next-diff-btn" class="btn btn-secondary hidden" type="button">🚀 ลองระดับที่ยากขึ้น</button>
+          <button id="restart-btn" class="btn btn-primary" type="button">🔁 เล่นรอบใหม่</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Recipe Book Modal -->
+  <div id="book-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="book-modal-title" class="modal-title">📖 สมุดสูตรสีของหนู</h2>
+        <button id="close-book-btn" class="icon-btn" type="button">✕ ปิด</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top: 0; color: var(--muted); font-size: 14px;">
+          สะสมสูตรผสมสีให้ครบทั้ง 17 สี (สูตร 2 สี และสูตร 3 สี) เพื่อเป็นสุดยอดนักวิทยาศาสตร์สี!
+        </p>
+        <h3 class="section-heading">สูตรผสม 2 สี (10 สี)</h3>
+        <div id="recipe-grid-2" class="recipe-grid"></div>
+        <h3 class="section-heading">สูตรผสม 3 สีเปลี่ยนเฉด (7 สี)</h3>
+        <div id="recipe-grid-3" class="recipe-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_COLORS = [
+      { id: "red", name: "สีแดง", hex: "#ef4444", lightInk: false, rgb: [239, 68, 68] },
+      { id: "yellow", name: "สีเหลือง", hex: "#facc15", lightInk: true, rgb: [250, 204, 21] },
+      { id: "blue", name: "สีน้ำเงิน", hex: "#2563eb", lightInk: false, rgb: [37, 99, 235] },
+      { id: "white", name: "สีขาว", hex: "#ffffff", lightInk: true, rgb: [255, 255, 255] },
+      { id: "black", name: "สีดำ", hex: "#1f2937", lightInk: false, rgb: [31, 41, 55] }
+    ];
+
+    const MIX_RULES_2 = {
+      "red+yellow": { name: "สีส้ม", hex: "#f97316", lightInk: false },
+      "blue+yellow": { name: "สีเขียว", hex: "#22c55e", lightInk: false },
+      "blue+red": { name: "สีม่วง", hex: "#9333ea", lightInk: false },
+      "red+white": { name: "สีชมพู", hex: "#f472b6", lightInk: true },
+      "blue+white": { name: "สีฟ้าอ่อน", hex: "#60a5fa", lightInk: true },
+      "black+white": { name: "สีเทา", hex: "#9ca3af", lightInk: true },
+      "white+yellow": { name: "สีเหลืองนวล", hex: "#fef08a", lightInk: true },
+      "black+red": { name: "สีน้ำตาลแดง", hex: "#7f1d1d", lightInk: false },
+      "black+yellow": { name: "สีเขียวมะกอก", hex: "#65a30d", lightInk: false },
+      "black+blue": { name: "สีกรมท่า", hex: "#1e3a8a", lightInk: false },
+      "red+red": { name: "สีแดงเหมือนเดิม", hex: "#ef4444", lightInk: false },
+      "yellow+yellow": { name: "สีเหลืองเหมือนเดิม", hex: "#facc15", lightInk: true },
+      "blue+blue": { name: "สีน้ำเงินเหมือนเดิม", hex: "#2563eb", lightInk: false },
+      "white+white": { name: "สีขาวเหมือนเดิม", hex: "#ffffff", lightInk: true },
+      "black+black": { name: "สีดำเหมือนเดิม", hex: "#1f2937", lightInk: false }
+    };
+
+    const MIX_RULES_3 = {
+      "red+white+yellow": { name: "สีส้มอ่อน (พีช)", hex: "#fdba74", lightInk: true },
+      "blue+white+yellow": { name: "สีเขียวมิ้นต์", hex: "#86efac", lightInk: true },
+      "blue+red+white": { name: "สีม่วงลาเวนเดอร์", hex: "#d8b4fe", lightInk: true },
+      "black+red+yellow": { name: "สีส้มอิฐ", hex: "#c2410c", lightInk: false },
+      "black+blue+yellow": { name: "สีเขียวป่าไม้", hex: "#166534", lightInk: false },
+      "blue+red+yellow": { name: "สีน้ำตาลช็อกโกแลต", hex: "#78350f", lightInk: false },
+      "black+blue+red": { name: "สีม่วงพลัม", hex: "#581c87", lightInk: false }
+    };
+
+    const EASY_POOL = [
+      { id: "orange", targetName: "สีส้ม", targetHex: "#f97316", lightInk: false, pair: ["red", "yellow"], emoji: "🥕", realWorld: "แครอท" },
+      { id: "green", targetName: "สีเขียว", targetHex: "#22c55e", lightInk: false, pair: ["blue", "yellow"], emoji: "🐸", realWorld: "น้องกบ" },
+      { id: "purple", targetName: "สีม่วง", targetHex: "#9333ea", lightInk: false, pair: ["blue", "red"], emoji: "🍇", realWorld: "องุ่น" }
+    ];
+
+    const MEDIUM_POOL = [
+      ...EASY_POOL,
+      { id: "pink", targetName: "สีชมพู", targetHex: "#f472b6", lightInk: true, pair: ["red", "white"], emoji: "🌸", realWorld: "ดอกซากุระ" },
+      { id: "sky", targetName: "สีฟ้าอ่อน", targetHex: "#60a5fa", lightInk: true, pair: ["blue", "white"], emoji: "☁️", realWorld: "ท้องฟ้า" },
+      { id: "gray", targetName: "สีเทา", targetHex: "#9ca3af", lightInk: true, pair: ["black", "white"], emoji: "🐘", realWorld: "ช้างน้อย" },
+      { id: "cream", targetName: "สีเหลืองนวล", targetHex: "#fef08a", lightInk: true, pair: ["white", "yellow"], emoji: "🍌", realWorld: "กล้วยหอม" },
+      { id: "brown", targetName: "สีน้ำตาลแดง", targetHex: "#7f1d1d", lightInk: false, pair: ["black", "red"], emoji: "🍫", realWorld: "ช็อกโกแลต" },
+      { id: "olive", targetName: "สีเขียวมะกอก", targetHex: "#65a30d", lightInk: false, pair: ["black", "yellow"], emoji: "🥑", realWorld: "อะโวคาโด" },
+      { id: "navy", targetName: "สีกรมท่า", targetHex: "#1e3a8a", lightInk: false, pair: ["black", "blue"], emoji: "🐳", realWorld: "ปลาวาฬ" }
+    ];
+
+    const HARD_POOL = [
+      { id: "peach", targetName: "สีส้มอ่อน (พีช)", targetHex: "#fdba74", lightInk: true, pair: ["red", "yellow", "white"], emoji: "🍑", realWorld: "ลูกพีช" },
+      { id: "mint", targetName: "สีเขียวมิ้นต์", targetHex: "#86efac", lightInk: true, pair: ["blue", "yellow", "white"], emoji: "🍈", realWorld: "เมล่อน" },
+      { id: "lavender", targetName: "สีม่วงลาเวนเดอร์", targetHex: "#d8b4fe", lightInk: true, pair: ["blue", "red", "white"], emoji: "🪻", realWorld: "ดอกลาเวนเดอร์" },
+      { id: "brick", targetName: "สีส้มอิฐ", targetHex: "#c2410c", lightInk: false, pair: ["red", "yellow", "black"], emoji: "🧱", realWorld: "ก้อนอิฐ" },
+      { id: "forest", targetName: "สีเขียวป่าไม้", targetHex: "#166534", lightInk: false, pair: ["blue", "yellow", "black"], emoji: "🌲", realWorld: "ต้นสน" },
+      { id: "choco", targetName: "สีน้ำตาลช็อกโกแลต", targetHex: "#78350f", lightInk: false, pair: ["red", "yellow", "blue"], emoji: "🧸", realWorld: "น้องหมี" },
+      { id: "plum", targetName: "สีม่วงพลัม", targetHex: "#581c87", lightInk: false, pair: ["blue", "red", "black"], emoji: "🍆", realWorld: "มะเขือม่วง" }
+    ];
+
+    const DIFF_CONFIG = {
+      easy: { label: "ง่าย", roundSize: 3, slots: 2, paletteIds: ["red", "yellow", "blue"], pool: EASY_POOL },
+      medium: { label: "ปานกลาง", roundSize: 7, slots: 2, paletteIds: ["red", "yellow", "blue", "white", "black"], pool: MEDIUM_POOL },
+      hard: { label: "ยาก", roundSize: 5, slots: 3, paletteIds: ["red", "yellow", "blue", "white", "black"], pool: HARD_POOL }
+    };
+
+    const PRAISE_MESSAGES = [
+      "เก่งมาก!",
+      "สุดยอดเลย!",
+      "ถูกต้องจ้า!",
+      "แม่นมากๆ เลย!",
+      "ว้าว ผสมสีได้เป๊ะเลย!"
+    ];
+
+    const STORAGE_KEY = "color_lab_unlocked_v2";
+
+    function shuffleArray(items) {
+      const arr = items.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function loadUnlockedSet() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return new Set(parsed);
+        }
+      } catch (e) {}
+      return new Set();
+    }
+
+    function saveUnlockedSet(set) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
+      } catch (e) {}
+    }
+
+    let unlockedRecipes = loadUnlockedSet();
+    let currentDiff = "medium";
+    let LEVELS = [];
+    let currentLevel = 0;
+    let score = 0;
+    let streak = 0;
+    let hadMistakeOrHint = false;
+    let selected = [null, null];
+    let lockedSlotIndices = [];
+    let currentMode = "reverse"; // "reverse" | "missing" | "forward"
+    let solvedCurrent = false;
+    let usedHint = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    const scoreEl = document.getElementById("score");
+    const bookBtn = document.getElementById("book-btn");
+    const bookCountEl = document.getElementById("book-count");
+    const diffBtns = Array.from(document.querySelectorAll(".diff-btn"));
+    const levelIndicatorEl = document.getElementById("level-indicator");
+    const streakBadgeEl = document.getElementById("streak-badge");
+    const modeBadgeEl = document.getElementById("mode-badge");
+    const questionTextEl = document.getElementById("question-text");
+    const speakQuestionBtn = document.getElementById("speak-question-btn");
+    const targetDisplayEl = document.getElementById("target-display");
+    const targetSwatchEl = document.getElementById("target-swatch");
+    const targetNameEl = document.getElementById("target-name");
+    const targetRealworldEl = document.getElementById("target-realworld");
+    const slotEls = [
+      document.getElementById("slot-0"),
+      document.getElementById("slot-1"),
+      document.getElementById("slot-2")
+    ];
+    const op2El = document.getElementById("op-2");
+    const resultSlotEl = document.getElementById("result-slot");
+    const feedbackEl = document.getElementById("feedback");
+    const paletteTitleEl = document.getElementById("palette-title");
+    const paletteEl = document.getElementById("palette");
+    const choicesGridEl = document.getElementById("choices-grid");
+    const clearBtn = document.getElementById("clear-btn");
+    const hintBtn = document.getElementById("hint-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const soundToggleBtn = document.getElementById("sound-toggle");
+    const gameViewEl = document.getElementById("game-view");
+    const winViewEl = document.getElementById("win-view");
+    const winDiffLabelEl = document.getElementById("win-diff-label");
+    const finalScoreEl = document.getElementById("final-score");
+    const totalLevelsEl = document.getElementById("total-levels");
+    const nextDiffBtn = document.getElementById("next-diff-btn");
+    const restartBtn = document.getElementById("restart-btn");
+    const openBookWinBtn = document.getElementById("open-book-win-btn");
+    const bookModalEl = document.getElementById("book-modal");
+    const closeBookBtn = document.getElementById("close-book-btn");
+    const recipeGrid2El = document.getElementById("recipe-grid-2");
+    const recipeGrid3El = document.getElementById("recipe-grid-3");
+
+    function speakThai(text) {
+      if (!soundEnabled || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "th-TH";
+        utter.rate = 0.95;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        if (type === "pop") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.15, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.24);
+          });
+        } else if (type === "oops") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.linearRampToValueAtTime(220, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        }
+      } catch (e) {}
+    }
+
+    function getColorById(id) {
+      return BASE_COLORS.find((c) => c.id === id);
+    }
+
+    function getComboKey(ids) {
+      return ids.slice().sort().join("+");
+    }
+
+    function computeMixResult(ids) {
+      const key = getComboKey(ids);
+      if (ids.length === 2 && MIX_RULES_2[key]) return MIX_RULES_2[key];
+      if (ids.length === 3 && MIX_RULES_3[key]) return MIX_RULES_3[key];
+
+      // Fallback blend for any off-recipe 3-drop combo
+      const colors = ids.map(getColorById);
+      const avg = [0, 1, 2].map((ch) =>
+        Math.round(colors.reduce((sum, c) => sum + c.rgb[ch], 0) / colors.length)
+      );
+      const brightness = (avg[0] * 299 + avg[1] * 587 + avg[2] * 114) / 1000;
+      return {
+        name: "สีผสมพิเศษ",
+        hex: `rgb(${avg[0]}, ${avg[1]}, ${avg[2]})`,
+        lightInk: brightness > 155
+      };
+    }
+
+    function buildRound() {
+      const cfg = DIFF_CONFIG[currentDiff];
+      const picked = shuffleArray(cfg.pool).slice(0, cfg.roundSize);
+      const modes = currentDiff === "easy" ? ["reverse", "forward", "missing"] : ["reverse", "missing", "forward"];
+      const assignedModes = shuffleArray(picked.map((_, idx) => modes[idx % modes.length]));
+      LEVELS = picked.map((item, idx) => ({ ...item, mode: assignedModes[idx] }));
+    }
+
+    function updateStreakBadge() {
+      streakBadgeEl.textContent = `🔥 ต่อเนื่อง: ${streak}`;
+    }
+
+    function updateBookCount() {
+      bookCountEl.textContent = unlockedRecipes.size;
+    }
+
+    function renderRecipeSection(container, pool) {
+      container.innerHTML = "";
+      pool.forEach((item) => {
+        const isUnlocked = unlockedRecipes.has(item.id);
+        const formulaText = item.pair.map((id) => getColorById(id).name).join(" + ");
+        const card = document.createElement("div");
+        card.className = "recipe-card" + (isUnlocked ? "" : " locked");
+        if (isUnlocked) {
+          card.innerHTML = `
+            <div class="recipe-swatch" style="background-color: ${item.targetHex};">${item.emoji}</div>
+            <div class="recipe-info">
+              <span class="recipe-name">${item.targetName} (${item.realWorld})</span>
+              <span class="recipe-formula">${formulaText}</span>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="recipe-swatch" style="background-color: #e5e7eb;">❓</div>
+            <div class="recipe-info">
+              <span class="recipe-name">ยังไม่ปลดล็อก</span>
+              <span class="recipe-formula">เล่นผ่านด่านนี้เพื่อสะสมสูตร</span>
+            </div>
+          `;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function renderBookModal() {
+      renderRecipeSection(recipeGrid2El, MEDIUM_POOL);
+      renderRecipeSection(recipeGrid3El, HARD_POOL);
+    }
+
+    function renderPalette() {
+      const cfg = DIFF_CONFIG[currentDiff];
+      paletteEl.innerHTML = "";
+      cfg.paletteIds.forEach((id) => {
+        const color = getColorById(id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "color-btn";
+        btn.disabled = solvedCurrent;
+        btn.innerHTML = `
+          <span class="paint-drop" style="background-color: ${color.hex};"></span>
+          <span class="color-name">${color.name}</span>
+        `;
+        btn.addEventListener("click", () => handlePickBaseColor(color.id));
+        paletteEl.appendChild(btn);
+      });
+    }
+
+    function renderForwardChoices(level) {
+      choicesGridEl.innerHTML = "";
+      const pool = DIFF_CONFIG[currentDiff].pool;
+      const distractors = shuffleArray(pool.filter((item) => item.id !== level.id)).slice(0, 3);
+      const options = shuffleArray([level, ...distractors]);
+
+      options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.dataset.choiceId = opt.id;
+        btn.disabled = solvedCurrent;
+        btn.innerHTML = `
+          <span class="paint-drop" style="background-color: ${opt.targetHex};">${opt.emoji}</span>
+          <span class="choice-meta">
+            <span class="color-name">${opt.targetName}</span>
+            <span class="choice-sub">เหมือน ${opt.realWorld}</span>
+          </span>
+        `;
+        btn.addEventListener("click", () => handlePickForwardChoice(opt, btn));
+        choicesGridEl.appendChild(btn);
+      });
+    }
+
+    function renderSlots() {
+      const slotCount = DIFF_CONFIG[currentDiff].slots;
+      if (slotCount === 3) {
+        op2El.classList.remove("hidden");
+        slotEls[2].classList.remove("hidden");
+      } else {
+        op2El.classList.add("hidden");
+        slotEls[2].classList.add("hidden");
+      }
+
+      for (let idx = 0; idx < slotCount; idx++) {
+        const el = slotEls[idx];
+        const colorId = selected[idx];
+        const isLocked = currentMode === "forward" || lockedSlotIndices.includes(idx);
+
+        if (!colorId) {
+          el.className = "slot";
+          el.style.backgroundColor = "";
+          el.innerHTML = `<span class="slot-label">${currentMode === "missing" ? "เติมสี?" : "สีที่ " + (idx + 1)}</span>`;
+        } else {
+          const c = getColorById(colorId);
+          el.className = "slot filled" + (c.lightInk ? " light-ink" : "") + (isLocked ? " locked" : "");
+          el.style.backgroundColor = c.hex;
+          el.innerHTML = `
+            ${isLocked ? '<span class="slot-lock-badge" title="สีตั้งต้น">🔒</span>' : ""}
+            <span class="slot-label">${c.name}</span>
+          `;
+        }
+      }
+
+      const allFilled = selected.slice(0, slotCount).every(Boolean);
+      if (currentMode === "forward" && !solvedCurrent) {
+        resultSlotEl.className = "result-slot";
+        resultSlotEl.style.backgroundColor = "";
+        resultSlotEl.innerHTML = `<span class="slot-label">ได้สีอะไร?</span>`;
+      } else if (allFilled) {
+        const mix = computeMixResult(selected.slice(0, slotCount));
+        resultSlotEl.className = "result-slot has-result" + (mix.lightInk ? " light-ink" : "");
+        resultSlotEl.style.backgroundColor = mix.hex;
+        resultSlotEl.innerHTML = `<span class="slot-label">${mix.name}</span>`;
+      } else {
+        resultSlotEl.className = "result-slot";
+        resultSlotEl.style.backgroundColor = "";
+        resultSlotEl.innerHTML = `<span class="slot-label">ผลลัพธ์</span>`;
+      }
+    }
+
+    function getCurrentQuestionSpeech() {
+      const level = LEVELS[currentLevel];
+      if (currentMode === "reverse") {
+        return `${level.targetName} เหมือน ${level.realWorld} เกิดจากสีอะไรผสมกันนะ`;
+      }
+      if (currentMode === "missing") {
+        const givenNames = lockedSlotIndices.map((idx) => getColorById(selected[idx]).name).join(" และ ");
+        return `มี ${givenNames} อยู่แล้ว ต้องเติมสีอะไรเพิ่มเพื่อให้ได้ ${level.targetName}`;
+      }
+      const names = level.pair.map((id) => getColorById(id).name).join(" ผสมกับ ");
+      return `ถ้าเอา ${names} จะได้สีอะไรนะ`;
+    }
+
+    function loadLevel() {
+      const level = LEVELS[currentLevel];
+      const slotCount = DIFF_CONFIG[currentDiff].slots;
+      currentMode = level.mode;
+      solvedCurrent = false;
+      usedHint = false;
+      hadMistakeOrHint = false;
+      lockedSlotIndices = [];
+
+      levelIndicatorEl.textContent = `ข้อที่ ${currentLevel + 1} / ${LEVELS.length}`;
+      nextBtn.classList.add("hidden");
+      hintBtn.classList.remove("hidden");
+      hintBtn.disabled = false;
+
+      if (currentMode === "reverse") {
+        modeBadgeEl.textContent = "โหมด 1: ทายส่วนผสม";
+        questionTextEl.textContent = `สีนี้เกิดจากสีอะไร ${slotCount} สีผสมกันนะ?`;
+        targetDisplayEl.classList.remove("hidden");
+        targetSwatchEl.style.backgroundColor = level.targetHex;
+        targetSwatchEl.textContent = level.emoji;
+        targetNameEl.textContent = level.targetName;
+        targetRealworldEl.textContent = `เหมือน ${level.realWorld}`;
+
+        selected = Array(slotCount).fill(null);
+        paletteTitleEl.textContent = `จานสี (แตะเลือก ${slotCount} สี)`;
+        paletteEl.classList.remove("hidden");
+        choicesGridEl.classList.add("hidden");
+        clearBtn.classList.remove("hidden");
+        feedbackEl.className = "feedback";
+        feedbackEl.textContent = `ลองแตะเลือกสีด้านล่าง ${slotCount} สีเลย!`;
+        renderPalette();
+      } else if (currentMode === "missing") {
+        modeBadgeEl.textContent = "โหมด 2: เติมสีที่หายไป";
+        questionTextEl.textContent = "ต้องเติมสีอะไรเพิ่มเพื่อให้ได้สีนี้?";
+        targetDisplayEl.classList.remove("hidden");
+        targetSwatchEl.style.backgroundColor = level.targetHex;
+        targetSwatchEl.textContent = level.emoji;
+        targetNameEl.textContent = level.targetName;
+        targetRealworldEl.textContent = `เหมือน ${level.realWorld}`;
+
+        const shuffledPair = shuffleArray(level.pair);
+        selected = Array(slotCount).fill(null);
+        for (let i = 0; i < slotCount - 1; i++) {
+          selected[i] = shuffledPair[i];
+          lockedSlotIndices.push(i);
+        }
+
+        paletteTitleEl.textContent = "เลือก 1 สีมาเติมในช่องว่าง";
+        paletteEl.classList.remove("hidden");
+        choicesGridEl.classList.add("hidden");
+        clearBtn.classList.remove("hidden");
+        feedbackEl.className = "feedback";
+        feedbackEl.textContent = "ขาดอีกแค่ 1 สีเท่านั้น เลือกสีที่หายไปเลย!";
+        renderPalette();
+      } else {
+        modeBadgeEl.textContent = "โหมด 3: ทายผลลัพธ์";
+        questionTextEl.textContent = `ถ้าเอา ${slotCount} สีนี้ผสมกัน จะได้สีอะไร?`;
+        targetDisplayEl.classList.add("hidden");
+
+        selected = level.pair.slice();
+        paletteTitleEl.textContent = "เลือกคำตอบที่ถูกต้อง";
+        paletteEl.classList.add("hidden");
+        choicesGridEl.classList.remove("hidden");
+        clearBtn.classList.add("hidden");
+        feedbackEl.className = "feedback";
+        feedbackEl.textContent = "ลองคิดในใจดูก่อน แล้วเลือกสีผลลัพธ์ด้านล่าง!";
+        renderForwardChoices(level);
+      }
+
+      renderSlots();
+    }
+
+    function handlePickBaseColor(colorId) {
+      if (solvedCurrent) return;
+      const slotCount = DIFF_CONFIG[currentDiff].slots;
+      playTone("pop");
+
+      const emptyIdx = selected.findIndex((val, idx) => idx < slotCount && !val && !lockedSlotIndices.includes(idx));
+      if (emptyIdx !== -1) {
+        selected[emptyIdx] = colorId;
+      } else {
+        // Reset unlocked slots and put new color in the first unlocked slot
+        for (let i = 0; i < slotCount; i++) {
+          if (!lockedSlotIndices.includes(i)) selected[i] = null;
+        }
+        const firstUnlocked = selected.findIndex((_, idx) => idx < slotCount && !lockedSlotIndices.includes(idx));
+        if (firstUnlocked !== -1) selected[firstUnlocked] = colorId;
+      }
+
+      renderSlots();
+
+      const allFilled = selected.slice(0, slotCount).every(Boolean);
+      if (allFilled) {
+        checkBasePairAnswer();
+      } else {
+        const remaining = selected.slice(0, slotCount).filter((v) => !v).length;
+        feedbackEl.className = "feedback";
+        feedbackEl.textContent = `เลือกอีก ${remaining} สีเพื่อผสมกัน!`;
+      }
+    }
+
+    function markSolved(level, explanation) {
+      solvedCurrent = true;
+      if (!usedHint) {
+        score += 1;
+        scoreEl.textContent = score;
+      }
+      if (!hadMistakeOrHint) {
+        streak += 1;
+      } else {
+        streak = 0;
+      }
+      updateStreakBadge();
+
+      unlockedRecipes.add(level.id);
+      saveUnlockedSet(unlockedRecipes);
+      updateBookCount();
+
+      playTone("win");
+      const praise = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+      const streakNote = streak >= 3 ? ` (เก่งต่อเนื่อง ${streak} ข้อติด!)` : "";
+      const fullMsg = `${praise} ${explanation}`;
+      feedbackEl.className = "feedback success";
+      feedbackEl.textContent = `${fullMsg}${streakNote} 🎉`;
+      speakThai(fullMsg);
+
+      nextBtn.classList.remove("hidden");
+      clearBtn.classList.add("hidden");
+      hintBtn.classList.add("hidden");
+      renderSlots();
+      renderPalette();
+    }
+
+    function checkBasePairAnswer() {
+      const level = LEVELS[currentLevel];
+      const slotCount = DIFF_CONFIG[currentDiff].slots;
+      const chosenIds = selected.slice(0, slotCount);
+      const chosenKey = getComboKey(chosenIds);
+      const targetKey = getComboKey(level.pair);
+      const namesText = chosenIds.map((id) => getColorById(id).name).join(" + ");
+      const mix = computeMixResult(chosenIds);
+
+      if (chosenKey === targetKey) {
+        markSolved(level, `${namesText} ได้ ${level.targetName} เหมือน${level.realWorld}เลย`);
+      } else {
+        hadMistakeOrHint = true;
+        streak = 0;
+        updateStreakBadge();
+        playTone("oops");
+        feedbackEl.className = "feedback try-again";
+        feedbackEl.textContent = `${namesText} ได้ "${mix.name}" นะ ยังไม่ใช่ ${level.targetName} ลองใหม่อีกครั้ง!`;
+      }
+    }
+
+    function handlePickForwardChoice(opt, btn) {
+      if (solvedCurrent) return;
+      const level = LEVELS[currentLevel];
+      const namesText = level.pair.map((id) => getColorById(id).name).join(" + ");
+
+      if (opt.id === level.id) {
+        Array.from(choicesGridEl.children).forEach((b) => (b.disabled = true));
+        markSolved(level, `${namesText} ได้ ${level.targetName} เหมือน${level.realWorld}เลย`);
+      } else {
+        hadMistakeOrHint = true;
+        streak = 0;
+        updateStreakBadge();
+        playTone("oops");
+        btn.disabled = true;
+        const optFormula = opt.pair.map((id) => getColorById(id).name).join(" + ");
+        feedbackEl.className = "feedback try-again";
+        feedbackEl.textContent = `ยังไม่ใช่ ${opt.targetName} นะ (${opt.targetName} เกิดจาก ${optFormula}) ลองเลือกใหม่อีกที!`;
+      }
+    }
+
+    slotEls.forEach((el, idx) => {
+      el.addEventListener("click", () => {
+        if (solvedCurrent || !selected[idx]) return;
+        if (currentMode === "forward" || lockedSlotIndices.includes(idx)) return;
+        selected[idx] = null;
+        playTone("pop");
+        renderSlots();
+        feedbackEl.className = "feedback";
+        feedbackEl.textContent = "เลือกสีมาใส่ในช่องว่างได้เลย!";
+      });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      if (solvedCurrent) return;
+      const slotCount = DIFF_CONFIG[currentDiff].slots;
+      for (let i = 0; i < slotCount; i++) {
+        if (!lockedSlotIndices.includes(i)) selected[i] = null;
+      }
+      playTone("pop");
+      renderSlots();
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = "ล้างสีแล้ว ลองเลือกใหม่ได้เลย!";
+    });
+
+    hintBtn.addEventListener("click", () => {
+      if (solvedCurrent) return;
+      usedHint = true;
+      hadMistakeOrHint = true;
+      streak = 0;
+      updateStreakBadge();
+      const level = LEVELS[currentLevel];
+      const slotCount = DIFF_CONFIG[currentDiff].slots;
+      playTone("pop");
+
+      if (currentMode === "reverse") {
+        const randomIdx = Math.floor(Math.random() * level.pair.length);
+        const firstHint = getColorById(level.pair[randomIdx]);
+        selected = Array(slotCount).fill(null);
+        selected[0] = firstHint.id;
+        renderSlots();
+        feedbackEl.className = "feedback";
+        feedbackEl.textContent = `คำใบ้: ต้องใช้ "${firstHint.name}" ผสมอยู่ด้วยนะ!`;
+      } else if (currentMode === "missing") {
+        const lockedIds = lockedSlotIndices.map((idx) => selected[idx]);
+        const missingId = level.pair.find((id) => !lockedIds.includes(id)) || level.pair[0];
+        const isDarkOrLight =
+          missingId === "white" ? "สีสว่างๆ ที่ทำให้สีอ่อนลง (สีขาว)" :
+          missingId === "black" ? "สีเข้มๆ ที่ทำให้สีเข้มขึ้น (สีดำ)" :
+          `หนึ่งในแม่สี (${getColorById(missingId).name})`;
+        feedbackEl.className = "feedback";
+        feedbackEl.textContent = `คำใบ้: สีที่หายไปคือ ${isDarkOrLight} นะ!`;
+      } else {
+        const wrongButtons = Array.from(choicesGridEl.children).filter(
+          (b) => b.dataset.choiceId !== level.id && !b.disabled
+        );
+        shuffleArray(wrongButtons).slice(0, Math.min(2, wrongButtons.length - 1)).forEach((b) => (b.disabled = true));
+        feedbackEl.className = "feedback";
+        feedbackEl.textContent = "คำใบ้: ตัดตัวเลือกที่ไม่ใช่ออกให้แล้วนะ!";
+      }
+      hintBtn.disabled = true;
+    });
+
+    speakQuestionBtn.addEventListener("click", () => {
+      speakThai(getCurrentQuestionSpeech());
+    });
+
+    function switchDifficulty(diffKey) {
+      currentDiff = diffKey;
+      diffBtns.forEach((b) => b.classList.toggle("active", b.dataset.diff === diffKey));
+      buildRound();
+      currentLevel = 0;
+      score = 0;
+      streak = 0;
+      scoreEl.textContent = "0";
+      updateStreakBadge();
+      winViewEl.classList.add("hidden");
+      gameViewEl.classList.remove("hidden");
+      loadLevel();
+    }
+
+    diffBtns.forEach((btn) => {
+      btn.addEventListener("click", () => switchDifficulty(btn.dataset.diff));
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentLevel += 1;
+      if (currentLevel >= LEVELS.length) {
+        gameViewEl.classList.add("hidden");
+        winViewEl.classList.remove("hidden");
+        winDiffLabelEl.textContent = DIFF_CONFIG[currentDiff].label;
+        finalScoreEl.textContent = score;
+        totalLevelsEl.textContent = LEVELS.length;
+
+        if (currentDiff === "easy" || currentDiff === "medium") {
+          nextDiffBtn.classList.remove("hidden");
+          nextDiffBtn.textContent = currentDiff === "easy" ? "🚀 ไปต่อระดับปานกลาง" : "🔥 ท้าทายระดับยาก (3 สี)";
+        } else {
+          nextDiffBtn.classList.add("hidden");
+        }
+
+        playTone("win");
+        speakThai(`เก่งมากๆ เลย ผ่านระดับ${DIFF_CONFIG[currentDiff].label} ได้คะแนน ${score} ดาว`);
+      } else {
+        loadLevel();
+      }
+    });
+
+    nextDiffBtn.addEventListener("click", () => {
+      const nextDiff = currentDiff === "easy" ? "medium" : "hard";
+      switchDifficulty(nextDiff);
+    });
+
+    restartBtn.addEventListener("click", () => {
+      switchDifficulty(currentDiff);
+    });
+
+    bookBtn.addEventListener("click", () => {
+      renderBookModal();
+      bookModalEl.classList.remove("hidden");
+    });
+
+    openBookWinBtn.addEventListener("click", () => {
+      renderBookModal();
+      bookModalEl.classList.remove("hidden");
+    });
+
+    closeBookBtn.addEventListener("click", () => {
+      bookModalEl.classList.add("hidden");
+    });
+
+    bookModalEl.addEventListener("click", (e) => {
+      if (e.target === bookModalEl) {
+        bookModalEl.classList.add("hidden");
+      }
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      if (!soundEnabled && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      soundToggleBtn.setAttribute("aria-pressed", String(soundEnabled));
+      soundToggleBtn.textContent = soundEnabled ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
+    });
+
+    updateBookCount();
+    updateStreakBadge();
+    buildRound();
+    loadLevel();
+  </script>
+</body>
+</html>
